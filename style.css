@@ -290,3 +290,15 @@ section { position: relative; padding: 100px 10%; min-height: 80vh; text-align: 
 @media (max-width: 900px) {
     .projects-grid { grid-template-columns: repeat(2,1fr); }
 }
+
+/* Expérience */
+.experience-section { padding: 100px 8%; text-align: center; position: relative; }
+.exp-card { max-width: 900px; margin: 0 auto; text-align: left; background: rgba(255,255,255,0.03); border: 1px solid rgba(112,66,248,0.25); border-radius: 16px; padding: 30px; backdrop-filter: blur(10px); }
+.exp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.exp-head h3 { font-size: 1.2rem; color: white; margin-bottom: 4px; }
+.exp-org { color: #00c6ff; font-size: 0.9rem; }
+.exp-date { font-size: 0.8rem; color: #b49bff; border: 1px solid rgba(112,66,248,0.4); border-radius: 20px; padding: 5px 12px; white-space: nowrap; }
+.exp-card > p { color: #b8b8b8; font-size: 0.92rem; line-height: 1.7; margin-bottom: 14px; }
+.exp-list { color: #9a9a9a; font-size: 0.86rem; line-height: 1.7; margin: 0 0 18px 18px; }
+.exp-list li { margin-bottom: 4px; }
+@media (max-width: 768px) { .experience-section { padding: 80px 4%; } .exp-card { padding: 20px; } }
