@@ -94,36 +94,43 @@ window.addEventListener("scroll", () => {
     });
 });
 
-// EmailJS
-emailjs.init("gq5KjgmTmy0A-urzA");
-
-document.getElementById("contactForm").addEventListener("submit", function(e) {
+// Formulaire de contact (FormSubmit)
+document.getElementById("contactForm").addEventListener("submit", async function(e) {
     e.preventDefault();
     const btn = document.getElementById("sendBtn");
     const status = document.getElementById("formStatus");
+    const btnText = document.getElementById("btnText");
     btn.disabled = true;
-    document.getElementById("btnText").textContent = "Envoi en cours...";
-
-    emailjs.send("service_f9wueux", "template_70hndkm", {
-        from_name:  document.getElementById("from_name").value,
-        from_email: document.getElementById("from_email").value,
-        subject:    document.getElementById("subject").value,
-        message:    document.getElementById("message").value,
-    }).then(() => {
+    btnText.textContent = "Envoi en cours...";
+    try {
+        const res = await fetch("https://formsubmit.co/ajax/rouahihachem@gmail.com", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+                nom: document.getElementById("from_name").value,
+                email: document.getElementById("from_email").value,
+                sujet: document.getElementById("subject").value,
+                message: document.getElementById("message").value,
+                _subject: "Portfolio : " + document.getElementById("subject").value,
+                _replyto: document.getElementById("from_email").value,
+                _template: "table",
+                _captcha: "false"
+            })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
         status.style.display = "block";
         status.style.color = "#00c6ff";
         status.textContent = "✅ Message envoyé avec succès !";
-        document.getElementById("contactForm").reset();
-        btn.disabled = false;
-        document.getElementById("btnText").textContent = "Envoyer le message";
-    }).catch((err) => {
+        this.reset();
+    } catch (err) {
         status.style.display = "block";
         status.style.color = "#ff6b6b";
-        status.textContent = "❌ Erreur, veuillez réessayer.";
-        btn.disabled = false;
-        document.getElementById("btnText").textContent = "Envoyer le message";
-        console.error("EmailJS error:", err);
-    });
+        status.textContent = "❌ Erreur, veuillez réessayer ou m'écrire à rouahihachem@gmail.com.";
+        console.error("Erreur formulaire :", err);
+    }
+    btn.disabled = false;
+    btnText.textContent = "Envoyer le message";
 });
 
 document.getElementById('hamburger').addEventListener('click', () => {
