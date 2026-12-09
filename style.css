@@ -333,3 +333,10 @@ section { position: relative; padding: 100px 10%; min-height: 80vh; text-align: 
 .skill-item img.icon-zoom { transform: scale(1.7); }
 .skill-item:hover img.icon-zoom { transform: scale(1.9); }
 .skill-box { min-width: 0; }
+@media (max-width: 480px) {
+    .projects-grid { grid-template-columns: 1fr; gap: 16px; }
+    .project-thumb { height: 170px; }
+    .project-body { padding: 16px; }
+    .project-body h3 { font-size: 0.95rem; }
+    .project-body p { font-size: 0.8rem; }
+}

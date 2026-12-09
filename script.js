@@ -136,3 +136,7 @@ document.getElementById("contactForm").addEventListener("submit", async function
 document.getElementById('hamburger').addEventListener('click', () => {
     document.getElementById('navLinks').classList.toggle('open');
 });
+// Fermer le menu mobile après un clic sur un lien
+document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
